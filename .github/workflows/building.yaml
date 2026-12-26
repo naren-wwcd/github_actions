@@ -7,3 +7,11 @@ jobs:
         steps: 
             - name: say hello
               run: echo "hello world"
+
+    echo-bye:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Failed
+              run: |
+                echo "going to fail"
+                exit 1
