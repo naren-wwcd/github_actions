@@ -1,9 +1,0 @@
-name: 3-runner
-on: push
-
-jobs:
-    ubuntu-echo:
-        runs-on: ubuntu-latest
-        steps:
-            - name: echo ubuntu
-              run: echo "from ubuntu runner"
