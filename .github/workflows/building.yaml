@@ -12,6 +12,5 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Failed
-              run: |
-                echo "going to fail"
-                exit 1
+              run: echo "going to fail"
+                
