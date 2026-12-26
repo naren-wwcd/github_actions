@@ -16,3 +16,5 @@ jobs:
                 node-version: 24
             - name: install di
               run: npm ci
+            - name: unit test
+              run: npm run test 
