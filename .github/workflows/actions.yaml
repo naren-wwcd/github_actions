@@ -4,8 +4,13 @@ on: push
 jobs:
     build:
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: actions/react-app
         steps:
             - name: checkout
               uses: actions/checkout@v7
-            - name : print folders
-              run: ls
+            - name : setup node
+              uses: actions/setup-node@v7
+              with:
+                node-version: 24
