@@ -1,0 +1,23 @@
+name: expressions
+on:
+    push:
+    workflow_dispatch:
+        inputs:
+            debug:
+                type: boolean
+                default: false
+
+jobs:
+    print:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "[debug] print info"
+              if: ${{inputs.debug}} 
+              run: |
+                echo "Trigger by ${{github.event_name}}"
+                echo "Branch ${{github.ref}}"
+            - name: "[debug] from main"
+              if: ${{inputs.debug && github.ref=='/refs/heads/main'}}
+              run: echo "message from main"
+            - name: greet
+              run: echo "Hello world"
