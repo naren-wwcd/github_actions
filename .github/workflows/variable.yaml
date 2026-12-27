@@ -1,0 +1,41 @@
+name: variable
+
+on:
+    push:
+    workflow_dispatch:
+
+env:
+    flow: "iam workflow var"
+    ovr: "from the top"
+
+jobs:
+    echo:
+        runs-on: ububtu-latest
+        env:
+            job_var: "iam job var"
+            ovr: "from the job "
+        steps:
+            - name: print env
+              env: 
+                step: "iam env"
+              run: |
+                echo "step env ${{env.step}}"
+                echo "job env ${{env.job_var}}"
+                echo "flow env ${{env.flow}}"
+
+            - name: for ovr
+              env:
+                ovr: "from the step"
+              run: |
+                echo "ovr from step ${{vars.ovr}}"
+            - name: for job
+              run: |
+                echo "ovr from step ${{vars.ovr}}"
+    ovr:
+        runs-on: ubuntu-latest
+        steps:
+            - name: over flow
+              run: |
+                echo "from the top ${{vars.ovr}}"
+
+            
