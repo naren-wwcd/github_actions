@@ -27,15 +27,15 @@ jobs:
               env:
                 ovr: "from the step"
               run: |
-                echo "ovr from step ${{vars.ovr}}"
+                echo "ovr from step ${{env.ovr}}"
             - name: for job
               run: |
-                echo "ovr from step ${{vars.ovr}}"
+                echo "ovr from step ${{env.ovr}}"
     ovr-job:
         runs-on: ubuntu-latest
         steps:
             - name: over flow
               run: |
-                echo "from the top ${{vars.ovr}}"
+                echo "from the top ${{env.ovr}}"
 
             
