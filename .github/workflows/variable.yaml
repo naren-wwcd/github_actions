@@ -10,7 +10,7 @@ env:
 
 jobs:
     echo:
-        runs-on: ububtu-latest
+        runs-on: ubuntu-latest
         env:
             job_var: "iam job var"
             ovr: "from the job "
